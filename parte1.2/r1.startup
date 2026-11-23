@@ -1,0 +1,11 @@
+#interfaces
+ip addr add 172.16.0.2/30 dev eth0
+ip addr add 172.16.0.9/30 dev eth1
+ip addr add 172.16.0.13/30 dev eth2
+
+ip route add default via 172.16.0.1 dev eth0
+
+tcpdump -n -v -U -i eth0 ip proto 89 -w /shared/ospf_r1_eth0.pcap &
+tcpdump -n -v -U -i eth1 ip proto 89 -w /shared/ospf_r1_eth1.pcap &
+tcpdump -n -v -U -i eth2 ip proto 89 -w /shared/ospf_r1_eth2.pcap &
+systemctl start frr

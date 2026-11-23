@@ -1,0 +1,4 @@
+ip addr add 172.16.0.54/30 dev eth0
+ip addr add 203.0.113.13/30 dev eth1
+
+systemctl start frr

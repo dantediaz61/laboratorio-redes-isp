@@ -1,0 +1,3 @@
+# Archivos que Kathará genera al ejecutar los laboratorios (por ejemplo, capturas nuevas en /shared)
+**/shared/*
+!**/shared/.gitkeep

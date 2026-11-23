@@ -1,0 +1,5 @@
+#interfaces
+ip addr add 10.51.0.3/25 dev eth0
+
+#rutas estaticas
+ip route add default via 10.51.0.1 dev eth0

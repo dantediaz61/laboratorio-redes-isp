@@ -1,0 +1,7 @@
+#interfaces
+ip addr add 172.16.0.10/30 dev eth0
+ip addr add 172.16.0.17/30 dev eth1
+ip addr add 172.16.0.21/30 dev eth2
+ip addr add 172.16.0.25/30 dev eth3
+
+systemctl start frr

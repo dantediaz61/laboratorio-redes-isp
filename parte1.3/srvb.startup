@@ -1,0 +1,8 @@
+# Servidor web (HTTP). El direccionamiento debe ser configurado por el grupo.
+#interfaces
+ip addr add 203.0.113.6/30 dev eth0
+
+#rutas estaticas
+ip route add default via 203.0.113.5
+
+service apache2 start

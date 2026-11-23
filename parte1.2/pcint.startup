@@ -1,0 +1,5 @@
+#interfaces
+ip addr add 8.8.8.8/24 dev eth0
+
+#rutas estaticas
+ip route add default via 8.8.8.1

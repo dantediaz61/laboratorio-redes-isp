@@ -1,0 +1,9 @@
+table_add MyIngress.tabla_forwarding MyIngress.enviar 00:00:00:00:00:01 => 1
+table_add MyIngress.tabla_forwarding MyIngress.enviar 00:00:00:00:00:02 => 2
+table_add MyIngress.tabla_forwarding MyIngress.enviar 00:00:00:00:00:03 => 3
+table_add MyIngress.tabla_forwarding MyIngress.enviar 00:00:00:00:00:04 => 4
+table_add MyIngress.tabla_forwarding MyIngress.enviar 00:00:00:00:00:05 => 5
+table_add MyIngress.tabla_forwarding MyIngress.multicast ff:ff:ff:ff:ff:ff => 1
+mc_mgrp_create 1
+mc_node_create 0 1 2 3 4 5
+mc_node_associate 1 0

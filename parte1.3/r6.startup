@@ -1,0 +1,8 @@
+#interfaces
+ip addr add 172.16.0.6/30 dev eth0
+ip addr add 172.16.0.38/30 dev eth1
+ip addr add 172.16.0.42/30 dev eth2
+
+ip route add default via 172.16.0.5 dev eth0
+
+systemctl start frr

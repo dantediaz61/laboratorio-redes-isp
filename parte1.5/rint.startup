@@ -1,0 +1,10 @@
+#interfaces
+ip addr add 8.8.8.1/24 dev eth0
+ip addr add 172.16.0.1/30 dev eth1
+ip addr add 172.16.0.5/30 dev eth2
+
+#rutas estaticas
+ip route add 203.0.113.0/24 via 172.16.0.2
+ip route add 172.16.0.0/24 via 172.16.0.2
+ip route add 203.0.113.0/24 via 172.16.0.6
+ip route add 172.16.0.0/24 via 172.16.0.6

@@ -1,0 +1,19 @@
+#interfaces
+ip addr add 198.51.100.2/30 dev eth0
+ip addr add 172.16.0.9/30 dev eth1
+ip addr add 172.16.0.13/30 dev eth2
+ip addr add 172.16.0.46/30 dev eth3
+
+ip route add default via 198.51.100.1 dev eth0
+
+# Filtros de borde para el trafico que entra desde Internet (eth0):
+# nadie de afuera llega a las direcciones internas del backbone...
+iptables -A FORWARD -i eth0 -d 172.16.0.0/16 -j DROP
+iptables -A INPUT -i eth0 -d 172.16.0.0/16 -j DROP
+# ...y se descarta lo que llega con origen privado o con el bloque propio (antispoofing)
+for red in 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 203.0.113.0/24; do
+	iptables -A FORWARD -i eth0 -s $red -j DROP
+	iptables -A INPUT -i eth0 -s $red -j DROP
+done
+
+systemctl start frr

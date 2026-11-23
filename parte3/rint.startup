@@ -1,0 +1,12 @@
+#interfaces
+ip addr add 8.8.8.1/24 dev eth0
+# Enlaces de transito con el ISP: direcciones publicas, separadas del
+# direccionamiento interno del backbone (172.16.0.0/24)
+ip addr add 198.51.100.1/30 dev eth1
+ip addr add 198.51.100.5/30 dev eth2
+
+#rutas estaticas
+# Internet solo conoce el bloque publico del ISP; el backbone queda oculto.
+# Ruta principal via r1 y de respaldo via r6 (metrica mayor).
+ip route add 203.0.113.0/24 via 198.51.100.2
+ip route add 203.0.113.0/24 via 198.51.100.6 metric 100
